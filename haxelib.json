@@ -1,0 +1,21 @@
+{
+	"name": "docopt-ng",
+	"url": "https://github.com/polygonal/docopt-ng",
+	"license": "MIT",
+	"tags": [
+		"cli",
+		"cross",
+		"parser",
+		"utility"
+	],
+	"description": "Haxe port of docopt-ng",
+	"version": "0.9.0",
+	"releasenote": "Initial release",
+	"contributors": [
+		"mbaczynski"
+	],
+	"dependencies": {
+		"utest": "1.13.2"
+	},
+	"classPath": "src"
+}

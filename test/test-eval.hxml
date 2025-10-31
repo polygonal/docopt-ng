@@ -1,0 +1,8 @@
+-L utest
+-p src
+-p test
+--dce no
+-D no-deprecation-warnings
+--debug
+
+--run Test

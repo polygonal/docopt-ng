@@ -1,0 +1,21 @@
+var doc = '
+Usage: counted_example.py --help
+       counted_example.py -v...
+       counted_example.py go [go]
+       counted_example.py (--path=<path>)...
+       counted_example.py <file> <file>
+
+Try: counted_example.py -vvvvvvvvvv
+     counted_example.py go go
+     counted_example.py --path ./here --path ./there
+     counted_example.py this.txt that.txt
+';
+
+function main() {
+	try {
+		var result = docopt.Docopt.parse( doc, Sys.args() );
+		trace( result );
+	} catch (e) {
+		trace( e );
+	}
+}

@@ -1,0 +1,10 @@
+-L utest
+-p src
+-p test
+--dce no
+-D no-deprecation-warnings
+--debug
+--main Test
+
+-js build/test.js
+--cmd node build/test.js

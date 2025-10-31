@@ -1,0 +1,10 @@
+-L utest
+-p src
+-p test
+--dce no
+-D no-deprecation-warnings
+--debug
+--main Test
+
+--cpp build/cpp
+--cmd "cmd /c build\cpp\Test-Debug.exe"

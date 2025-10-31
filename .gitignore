@@ -1,0 +1,5 @@
+.vscode
+/tmp
+/build
+/*.hxml
+/Make.hx
