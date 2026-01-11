@@ -683,6 +683,28 @@ function fixIdentifiers(o:Dynamic) {
 			Reflect.setField( o, pretty, v );
 		}
 	}
+
+	// If there are no conflicts (both "ARG" and "<arg>" are defined),
+	// transform positional arguments to lowercase.
+	var upper = [];
+	var angular = [];
+	for( key in Reflect.fields( o ) ) {
+		if( key == key.toUpperCase() ) {
+			upper.push( key.toLowerCase() );
+		}
+		var re = ~/<(\w+)>/;
+		if( re.match( key ) ) {
+			angular.push( re.matched( 1 ) );
+		}
+	}
+	for( i in upper ) {
+		if( !angular.contains( i ) ) {
+			var save = Reflect.field( o, i.toUpperCase() );
+			Reflect.deleteField( o, i.toUpperCase() );
+			Reflect.setField( o, i, save );
+		}
+	}
+
 	// Remove < > from <positional> arguments if possible.
 	var pos = new haxe.ds.StringMap<Dynamic>();
 	for( key in Reflect.fields( o ) ) {
