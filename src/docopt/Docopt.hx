@@ -641,7 +641,8 @@ function print(v) {
 }
 
 function fixIdentifiers(o:Dynamic) {
-	// If both short and long forms of options are present, remove the short form.
+	// If both short and long forms of an option are present,
+	// remove the short form.
 	var s = new haxe.ds.StringMap<Bool>();
 	var l = new haxe.ds.StringMap<Bool>();
 	for( key in Reflect.fields( o ) ) {
@@ -658,12 +659,17 @@ function fixIdentifiers(o:Dynamic) {
 		var sk = '-' + lk.charAt( 2 );
 		if( s.exists( sk ) ) {
 			var sv = s.get( sk );
-			Reflect.deleteField( o, sk );
-			Reflect.setField( o, lk, lv || sv );
+			// Only remove if both are booleans, e.g.:
+			// skip in case "[--option] [-o]" or "[--option=v] [-o]"
+			if( sv is Bool && lv is Bool ) {
+				Reflect.deleteField( o, sk );
+				Reflect.setField( o, lk, lv || sv );
+			}
 		}
 	}
 
-	// Remove leading dashes from options, but only if the resulting name does not appear in any other key.
+	// Remove leading dashes from option names,
+	// but only if the resulting name does not conflict with any other key.
 	var options = new haxe.ds.StringMap<Dynamic>();
 	for( key in Reflect.fields( o ) ) {
 		if( ~/--*(\S+)/.match( key ) ) {
