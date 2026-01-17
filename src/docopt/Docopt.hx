@@ -86,75 +86,34 @@ function extras(defaultHelp:Bool, version:String, options:Array<Pattern>, docstr
 
 function parseOptions(s:String):Array<Option> {
 	var options = [];
-	var state = 0;
+	var r = ~/^(?:.*options:)?[ \t]*(-\S)/gmi;
+	var lines = s.split( '\n' );
 	var i = 0;
+	var state = 0;
 	var buf = '';
-	var newline = false;
-	var newlineChars = '';
-
-	var last:String = null;
-	var lastnewline:String = null;
-
-	while( i < s.length ) {
-		var c = s.charAt( i++ );
+	while( i < lines.length ) {
+		var line = lines[i++];
 		switch state {
 			case 0:
-				if( c == '-' ) {
-					state = 1;
-					buf = '-';
-					if( s.charAt( i ) == '-' ) {
-						buf = '--';
-						i++;
-					}
+				if( r.match( line ) ) {
+					buf = r.matched( 1 ) + r.matchedRight();
+					state++;
 				}
-
 			case 1:
-				if( c == '-' && newline ) {
-					var t = newlineChars;
-					var indent = false;
-					if( last != null ) indent = ~/\s+$/.match( last ) || ~/options:[ \t]*$/i.match( last );
-
-					if( lastnewline != null ) {
-
-						if( ~/\s*options:[ \t]*$/i.match( lastnewline ) ) {
-							indent = true;
-						} else if( ~/\S/.match( lastnewline ) ) {
-							indent = false;
-						}
-					}
-
-					if( last == null || indent ) {
-						options.push( Option.parse( buf ) );
-					}
-					last = buf;
-					lastnewline = newlineChars;
-					if( i == s.length ) {
-						return options;
-					}
-					i--;
+				if( r.match( line ) ) {
+					var p = Option.parse( buf );
+					options.push( p );
 					state = 0;
-					newline = false;
-					buf = '';
+					i--;
 				} else {
-					if( c == '\n' ) {
-						newline = true;
-						newlineChars = '';
-					} else {
-						buf += c;
-						newlineChars += c;
-					}
+					buf += line;
 				}
 		}
 	}
-
 	if( state == 1 ) {
-		var indent = false;
-		if( last != null ) indent = ~/\s+$/.match( last ) || ~/options:[ \t]*$/i.match( last );
-		if( last == null || indent ) {
-			options.push( Option.parse( buf ) );
-		}
+		var p = Option.parse( buf );
+		options.push( p );
 	}
-
 	return options;
 }
 
