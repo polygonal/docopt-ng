@@ -1,5 +1,5 @@
 .vscode
 /tmp
-/build
+/dist
 /*.hxml
 /Make.hx
