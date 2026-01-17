@@ -22,7 +22,9 @@ abstract class Pattern {
 	}
 
 	public function toString():String {
-		return '${Type.getClassName( type )}(${name}, ${value})';
+		var className = Type.getClassName( type );
+		className = className.substr( className.lastIndexOf( '.' ) + 1 );
+		return '$className(${name ?? "None"}, ${value})';
 	}
 
 	public function equals(other:Pattern):Bool {
