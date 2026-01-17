@@ -32,7 +32,7 @@ class Main {
     try {
       var result = docopt.Docopt.parse( doc, Sys.args() );
       trace( result );
-      trace( result.name); // MyShip
+      trace( result.name);
     } catch (e) {
       trace( e );
     }
@@ -42,7 +42,7 @@ class Main {
 
 The above code is also available in `examples/NavalFate.hx` which can be run with `haxe -L docopt --run NavalFate` from within the `examples/` directory.
 
-Running the example `haxe -L docopt --run NavalFate ship MyShip move 3 4 --speed=10` prints out:
+For example, the result of running `haxe -L docopt --run NavalFate ship MyShip move 3 4 --speed=10` is:
 
 ```text
 {
